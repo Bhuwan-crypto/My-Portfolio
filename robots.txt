@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bhuwanprashadbhatt.com.np/sitemap.xml

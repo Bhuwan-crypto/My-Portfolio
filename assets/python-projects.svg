@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 330">
+<defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#1a526e"/><stop offset="1" stop-color="#191634"/></linearGradient></defs>
+<rect width="480" height="330" fill="url(#a)"/><rect x="27" y="32" width="426" height="266" rx="16" fill="#0c1323" stroke="#607897"/>
+<circle cx="52" cy="56" r="6" fill="#ff7274"/><circle cx="73" cy="56" r="6" fill="#fdd261"/><circle cx="94" cy="56" r="6" fill="#76e4ac"/>
+<g font-family="monospace" font-size="19" fill="#c6dafe"><text x="52" y="106" fill="#76e4ac">$ python RPS-Game.py</text><text x="52" y="149">Rock, paper, scissors?</text><text x="52" y="181" fill="#fdd261">&gt; Paper</text><text x="52" y="224">Computer chose rock.</text><text x="52" y="257" fill="#68cdfd">You win! _</text></g></svg>
