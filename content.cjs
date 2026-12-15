@@ -159,5 +159,65 @@ module.exports = {
       "I explore programming, AI and product development through independent builds and college assignments.",
     ],
   ],
+  cv: {
+    focus: "Computer Science and IT Undergraduate",
+    profile:
+      "I build Android and web applications using AI-assisted development tools. I work on personal projects that combine mobile interfaces, web design and conversational AI. I’m interested in how AI agents can help developers turn product ideas into working features.",
+    skills: [
+      [
+        "Programming and version control",
+        "I write Python programs and use Git and GitHub to track changes, document projects and share code.",
+      ],
+      [
+        "AI-assisted development",
+        "I use prompt engineering with OpenAI Codex and Fable to break features into smaller tasks, test different prompts and refine the results.",
+      ],
+      [
+        "Collaboration",
+        "I plan tasks with teammates, communicate progress during hackathons and help coordinate student events through the IT Club.",
+      ],
+      [
+        "Workshops",
+        "I attended numerous workshops to learn and practise new skills beyond my coursework.",
+      ],
+    ],
+    activities: [
+      [
+        "International conference volunteer",
+        "2026",
+        "Supported event coordination at an international conference hosted by my college.",
+      ],
+      [
+        "IT Club volunteer",
+        "",
+        "Helped organize technology events and student activities with other club volunteers.",
+      ],
+      [
+        "Hackathon participant",
+        "",
+        "Worked with teammates at multiple hackathons to explore technical problems, compare approaches and develop ideas together.",
+      ],
+    ],
+    projects: [
+      {
+        repo: "YumeHub",
+        title: "YumeHub",
+        overview:
+          "An Android app for tracking anime, manga, movies and games in one library.",
+      },
+      {
+        repo: "GhostBot",
+        title: "GhostBot",
+        overview:
+          "A horror-themed chatbot that lets users save conversations and pick up where they left off.",
+      },
+      {
+        repo: "My-Portfolio",
+        title: "Personal portfolio",
+        overview:
+          "A responsive website showcasing my work through interactive project timelines.",
+      },
+    ],
+  },
   certificates: [],
 };
