@@ -302,7 +302,7 @@ function deck(id) {
 }
 deck("#projects");
 deck("#hobbies");
-// Generate an original, looping arpeggio locally after the first play gesture.
+// Generate the arpeggio only once the browser allows audio.
 const seek = $("#seek"),
   play = $("#play");
 let sound,
@@ -311,10 +311,12 @@ let sound,
   buffer,
   started,
   playing = false;
-function compose() {
+function initAudio() {
   sound = new AudioContext();
   volume = sound.createGain();
   volume.connect(sound.destination);
+}
+function compose() {
   const rate = 22050;
   buffer = sound.createBuffer(1, 96 * rate, rate);
   const data = buffer.getChannelData(0);
@@ -349,8 +351,12 @@ function pause() {
   play.setAttribute("aria-label", "Play");
 }
 function start() {
-  if (!sound) compose();
-  sound.resume();
+  if (!sound) initAudio();
+  if (sound.state !== "running") {
+    sound.resume().catch(() => {});
+    return;
+  }
+  if (!buffer) compose();
   pause();
   if (+seek.value >= 96) seek.value = 0;
   source = sound.createBufferSource();
@@ -380,7 +386,7 @@ $("#forward").onclick = () => {
   if (playing) start();
 };
 $("#mute").onclick = (e) => {
-  if (!sound) compose();
+  if (!sound) initAudio();
   volume.gain.value = 1 - volume.gain.value;
   e.currentTarget.textContent = volume.gain.value ? "◖))" : "×";
   e.currentTarget.setAttribute(
@@ -398,3 +404,24 @@ setInterval(() => {
     ":" +
     String(seek.value % 60).padStart(2, "0");
 }, 250);
+
+// A blocked resume can stay pending until a click, tap or key press.
+if (window.AudioContext) {
+  initAudio();
+  const firstGesture = (event) => {
+    if (event.target === play || event.repeat || playing) return;
+    start();
+  };
+  const ready = () => {
+    if (sound.state !== "running") return;
+    sound.removeEventListener("statechange", ready);
+    document.removeEventListener("click", firstGesture);
+    document.removeEventListener("keydown", firstGesture);
+    if (!playing) start();
+  };
+  sound.addEventListener("statechange", ready);
+  document.addEventListener("click", firstGesture);
+  document.addEventListener("keydown", firstGesture);
+  if (sound.state === "running") ready();
+  else sound.resume().catch(() => {});
+}
