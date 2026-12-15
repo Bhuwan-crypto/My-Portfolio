@@ -60,7 +60,7 @@ fs.writeFileSync(
   "index.html",
   `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
+<title>Portfolio</title><meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${domain}"><link rel="icon" href="assets/bb.svg">
 <meta property="og:title" content="${esc(title)}"><meta property="og:type" content="profile"><meta property="og:url" content="${domain}"><meta property="og:image" content="${domain}assets/social.jpg"><meta property="og:description" content="${esc(desc)}"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Person", name: c.name, url: domain, email: c.email, sameAs: [gh, c.linkedin] })}</script>
